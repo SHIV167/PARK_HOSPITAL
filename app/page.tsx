@@ -4,12 +4,29 @@ import { ArrowLeft, ArrowRight, Award, Brain, ChevronDown, HeartPulse, Menu, Pho
 import { useState } from 'react';
 
 const locations = ['New Delhi','Sector 47 Gurugram','Signature Gurugram','Palam Vihar Gurugram','Faridabad Haryana','Sonipat Haryana','Panipat Haryana','Karnal Haryana','Ambala Haryana','Panchkula Haryana','Mohali Punjab','Bathinda Punjab','Patiala Punjab','Jaipur Rajasthan','Behror Rajasthan','Agra Uttar Pradesh'];
-const specialities = [{name:'Cardiac Sciences',icon:'♥'},{name:'Neuro Sciences – Brain & Spine',icon:'⌁'},{name:'Renal Sciences & Kidney Transplant',icon:'◒'},{name:'Gastro Sciences',icon:'S'},{name:'Cancer Care',icon:'✣'},{name:'Ortho, Joint Replacement & Sports Medicine',icon:'⚕'},{name:'General & Laparoscopic Surgery',icon:'+'},{name:'Obstetrics and Gynaecology',icon:'♀'}];
+const specialities = [
+  {name:'Cardiac Sciences',image:'https://www.parkhospital.in/public/uploads/Speciality%20Icon/1.%20Cardiac%20Science.png'},
+  {name:'Neuro Sciences – Brain & Spine',image:'https://www.parkhospital.in/public/uploads/Speciality%20Icon/2.%20Neuro%20Sciences%20-%20Brain%20&%20Spine.png'},
+  {name:'Renal Sciences & Kidney Transplant',image:'https://www.parkhospital.in/public/uploads/Speciality%20Icon/5.%20Renal%20Sciences%20&%20Kidney%20Transplant.png'},
+  {name:'Gastro Sciences',image:'https://www.parkhospital.in/public/uploads/Speciality%20Icon/7.%20Gastroentorology%20&%20Surgical%20Gastroentorology.png'},
+  {name:'Cancer Care',image:'https://www.parkhospital.in/public/uploads/Speciality%20Icon/8.%20Cancer%20Care.png'},
+  {name:'Ortho, Joint Replacement & Sports Medicine',image:'https://www.parkhospital.in/public/uploads/Speciality%20Icon/6.%20Bone,%20Ortho,%20Joint%20Replacement%20&%20Sports%20Medicine.png'},
+  {name:'General & Laparoscopic Surgery',image:'https://www.parkhospital.in/public/uploads/Speciality%20Icon/4.%20General%20&%20Laparoscopic%20Surgery.png'},
+  {name:'Obstetrics and Gynaecology',image:'https://www.parkhospital.in/public/uploads/Speciality%20Icon/23.%20Obs%20&%20Gynae.png'}
+];
 const doctors = [
-  {name:'Dr. Prof (Brig) Satish Chandra Mishra',role:'Chairman · Cardiac Sciences',hospital:'Park Hospital, Palam Vihar',image:'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=85'},
-  {name:'Dr. Selvakumar Naganathan',role:'Chairman · Liver Transplant',hospital:'The Signature Hospital, Gurugram',image:'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=500&q=85'},
-  {name:'Dr. Bhanu Pratap Singh Saluja',role:'Director · Orthopaedics',hospital:'Park Grecian Hospital, Mohali',image:'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=85'},
-  {name:'Dr. Sandeep Kukkar',role:'Director · Cancer Care',hospital:'Park Hospital, New Delhi',image:'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=500&q=85'}
+  {name:'Dr. Prof (Brig) Satish Chandra Mishra',role:'Chairman · Cardiac Sciences',hospital:'Park Hospital, Palam Vihar',image:'https://www.parkhospital.in/public/uploads/doctor/satish%20mishra.JPG'},
+  {name:'Dr. Selvakumar Naganathan',role:'Chairman · Liver Transplant',hospital:'The Signature Hospital, Gurugram',image:'https://www.parkhospital.in/public/uploads/Dr.%20Selvakumar%20Naganathan.jpg'},
+  {name:'Dr. Bhanu Pratap Singh Saluja',role:'Director · Ortho & Joint Replacement',hospital:'Park Grecian Hospital, Mohali',image:'https://www.parkhospital.in/public/uploads/Dr.%20Bhanu.jpg'},
+  {name:'Dr. Sandeep Kukkar',role:'Director · Cancer Care',hospital:'Park Grecian Hospital, Mohali',image:'https://www.parkhospital.in/public/uploads/Dr.%20Sandeep%20Kukkar.jpg'},
+  {name:'Dr. Sidharth Garg',role:'Director · Cardiac Sciences',hospital:'Park Hospital, Panchkula',image:'https://www.parkhospital.in/public/uploads/Dr.%20Sidharth%20Garg1.%20final.jpeg'},
+  {name:'Dr. Surjeet Kumar',role:'Director · Renal Sciences',hospital:'Park Hospital Sector 47, Gurugram',image:'https://www.parkhospital.in/public/uploads/Dr.%20Surjeet%20Kumar1%20final.jpeg'},
+  {name:'Dr. Sushil Kotru',role:'Chairman & Head · Endocrinology',hospital:'Park Krishna Hospital, Bathinda',image:'https://www.parkhospital.in/public/uploads/Dr.%20Sushil%20Kotru.jpeg'},
+  {name:'Dr. Rohit Mody',role:'Senior Director · Cardiac Sciences',hospital:'Park Krishna Hospital, Bathinda',image:'https://www.parkhospital.in/public/uploads/Dr%20Rohit%20Mody.JPG'},
+  {name:'Dr. Harsimranjit Singh',role:'Senior Consultant · Cardiac Sciences',hospital:'Park Hospital, Patiala',image:'https://www.parkhospital.in/public/uploads/Dr.%20Harsimraniit%20Singh.jpg'},
+  {name:'Dr. Isha Shukla',role:'Consultant · Neuro Sciences',hospital:'Park Hospital Sector 47, Gurugram',image:'https://www.parkhospital.in/public/uploads/Dr.%20Isha%20Shukla.jpg'},
+  {name:'Dr. Lalit Kumar Kurrey',role:'Consultant · Gastro Sciences',hospital:'Park Hospital Sector 47, Gurugram',image:'https://www.parkhospital.in/public/uploads/Dr.%20Lalit%20Kumar%20Kurrey.jpg'},
+  {name:'Dr. Anup Kumar Panigrahi',role:'Director · General Surgery',hospital:'Park Hospital Sector 47, Gurugram',image:'https://www.parkhospital.in/public/uploads/Dr.%20Anup%20Kumar%20Panigrahi.jpg'}
 ];
 const cases = [
   {title:'From Fragile Beginnings to Healthy Milestones',image:'https://www.parkhospital.in/public/uploads/Paeds.jpg',text:'A preterm baby’s journey supported by expert neonatal and paediatric care.'},
@@ -21,7 +38,31 @@ const hospitals = [
   {name:'Park Hospital Sector 47, Gurugram',address:'Q Block South City 2, Sohna Road',image:'https://www.parkhospital.in/public/uploads/location%20-%20Park%2047%20Building_Final.jpg'},
   {name:'The Signature Hospital, Gurugram',address:'Sector 37D, Gurugram, Haryana',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20The%20Signature.jpg'},
   {name:'Park Hospital, Palam Vihar',address:'H Block, Chauma Village, Gurugram',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20Park%20Palam.jpg'},
-  {name:'Park Hospital, New Delhi',address:'Outer Ring Road, New Delhi',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20Park%20Delhi.jpg'}
+  {name:'Park Hospital, Faridabad',address:'Opposite Court, Sector 10 DLF, Faridabad',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/park_faridabad.jpg'},
+  {name:'Park Nidaan Hospital, Sonipat',address:'Murthal Road, Sonipat, Haryana',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20Park%20Sonipat.jpg'},
+  {name:'Park Hospital, Panipat',address:'NH-1, Village Siwah, Panipat',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/park_panipat.jpg'},
+  {name:'Park Hospital, Karnal',address:'CHD City, NH-1, Sector 45, Karnal',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20KARNAL.jpg'},
+  {name:'Park Healing Touch Hospital, Ambala',address:'Sultanpur Chowk, Ambala Highway',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20ambala.jpg'},
+  {name:'Park Hospital, Panchkula',address:'Site No. 1, Sector 5, Panchkula',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Hospital_Featured%20Image/Panchkula%20Building.png'},
+  {name:'Park Hospital, New Delhi',address:'Meera Enclave, Outer Ring Road, New Delhi',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20Park%20Delhi.jpg'},
+  {name:'Park Grecian Hospital, Mohali',address:'Jail Road, Phase 9, Mohali',image:'https://www.parkhospital.in/public/uploads/banner/hospital%20images/Grecian%20Hospital.jpg'},
+  {name:'Park Krishna Hospital, Bathinda',address:'Mansa Road, Near D-Mart, Bathinda',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20Bathinda.jpg'},
+  {name:'Park Hospital, Patiala',address:'Urban Estate, Phase 1, Patiala',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20Park%20Patiala.jpg'},
+  {name:'Park Hospital, Jaipur',address:'Sector 3, Kiran Path, Mansarovar, Jaipur',image:'https://www.parkhospital.in/public/uploads/banner/hospital%20images/Jaipur.jpg'},
+  {name:'Park Hospital, Behror',address:'NH48, College Road, Behror',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20behror.jpg'},
+  {name:'Park KPIMS, Agra',address:'Bagh Muzaffar Khan Road, Agra',image:'https://www.parkhospital.in/public/uploads/Location%20Icon/Location%20Banner%20v2/location%20-%20Agra.jpg'},
+  {name:'Park Hospital, Rudrapur',address:'Rudrapur, Uttarakhand',image:'https://www.parkhospital.in/public/uploads/banner/hospital%20images/park%20rudrapur.png'}
+];
+const healthArticles = [
+  {title:'Pancreatic Cancer Awareness Month 2025: Symptoms, Causes & Treatment',date:'04 Nov 2026',image:'https://www.parkhospital.in/public/uploads/blog/Pancreatic%20Cancer%20Awareness%20Month%202025-%20Symptoms,%20Causes%20&%20Treatment.jpg'},
+  {title:'Epilepsy (मिर्गी) in Hindi: लक्षण, कारण और इलाज',date:'16 Jun 2026',image:'https://www.parkhospital.in/public/uploads/Epilepsy.jpg'},
+  {title:'Why Stress Makes You Hold Weight and How to Naturally Lower It',date:'04 Mar 2026',image:'https://www.parkhospital.in/public/uploads/blog/Why%20Stress%20Makes%20You%20Hold%20Weight%20and%20How%20to%20Naturally%20Lower%20It.jpg'}
+];
+const newsItems = [
+  {title:'Celebrating Nursing Excellence at Park Hospitals',image:'https://www.parkhospital.in/public/uploads/media%20event/Nurse%20Excellence.webp'},
+  {title:'Shaping Future Healthcare Professionals',image:'https://www.parkhospital.in/public/uploads/media%20event/GD%20goenka.webp'},
+  {title:'FFR-Guided Coronary Intervention',image:'https://www.parkhospital.in/public/uploads/media%20event/FFR%20Technique.webp'},
+  {title:'Happy Deliveries, Healthy Beginnings',image:'https://www.parkhospital.in/public/uploads/media%20event/little%20miracle.webp'}
 ];
 
 export default function Home() {
@@ -37,7 +78,7 @@ export default function Home() {
     <section className="finder"><div className="wrap finder-grid"><label><Stethoscope/><select defaultValue=""><option value="" disabled>Select Doctor/Specialities</option><option>Cardiac Sciences</option><option>Neuro Sciences</option><option>Cancer Care</option></select><ChevronDown/></label><label><Search/><select defaultValue=""><option value="" disabled>Select Location/Hospital</option><option>New Delhi</option><option>Gurugram</option><option>Mohali</option></select><ChevronDown/></label><a className="btn" href="#appointment">Book An Appointment</a></div><p>Know your symptoms but unsure which specialist to consult? Call us at <b>+91 9916699166</b></p></section>
     <section id="about" className="section about"><div className="wrap about-grid"><div><p className="eyebrow dark">About Us</p><h2>Park Group of Hospitals</h2><p>Park Group of Hospitals is one of North India&apos;s leading healthcare networks, delivering advanced and accessible medical care. Equipped with modern infrastructure, state-of-the-art facilities, and cutting-edge technology, our experienced clinicians provide evidence-based treatment with a patient-first approach.</p><div className="stats"><div><strong>1100+</strong><span>Experienced Doctors</span></div><div><strong>17+</strong><span>Accredited Hospitals</span></div><div><strong>4290+</strong><span>Beds & Operation Theatres</span></div><div><strong>30+</strong><span>Specialities</span></div></div><a className="outline-btn" href="#specialities">Know More <ArrowRight size={15}/></a></div><div><p className="location-title">Select a Location <span>●</span></p><div className="location-icons">{locations.map(loc=><div key={loc}><span>♙</span><small>{loc}</small></div>)}</div></div></div></section>
 
-    <section id="specialities" className="section specialities"><div className="wrap"><div className="section-heading"><div><p className="eyebrow dark">Our Specialities &</p><h2>Centres of Excellence</h2></div><a className="outline-btn" href="#care">View All <ArrowRight size={15}/></a></div><div className="speciality-layout"><div className="speciality-grid">{specialities.map(s=><a href="#appointment" className="speciality" key={s.name}><span>{s.icon}</span><b>{s.name}</b></a>)}</div><div className="procedures"><div className="tabs"><button className="active">Key Procedures</button><button>Diseases</button></div><select aria-label="Select speciality"><option>Select Specialities</option><option>Cardiac Sciences</option><option>Neuro Sciences</option></select>{['Minimally Invasive Spine Surgeries','Neuro Coiling','Spinal Tumor Surgery','Total Knee Replacement (TKR)','Cancer Surgeries','HIPEC'].map(p=><a key={p} href="#appointment"><span>•</span>{p}<b>›</b></a>)}</div></div></div></section>
+    <section id="specialities" className="section specialities"><div className="wrap"><div className="section-heading"><div><p className="eyebrow dark">Our Specialities &</p><h2>Centres of Excellence</h2></div><a className="outline-btn" href="#care">View All <ArrowRight size={15}/></a></div><div className="speciality-layout"><div className="speciality-grid">{specialities.map(s=><a href="#appointment" className="speciality" key={s.name}><span><img src={s.image} alt=""/></span><b>{s.name}</b></a>)}</div><div className="procedures"><div className="tabs"><button className="active">Key Procedures</button><button>Diseases</button></div><select aria-label="Select speciality"><option>Select Specialities</option><option>Cardiac Sciences</option><option>Neuro Sciences</option></select>{['Minimally Invasive Spine Surgeries','Neuro Coiling','Spinal Tumor Surgery','Total Knee Replacement (TKR)','Cancer Surgeries','HIPEC'].map(p=><a key={p} href="#appointment"><span>•</span>{p}<b>›</b></a>)}</div></div></div></section>
 
     <section id="doctors" className="section experts"><div className="wrap experts-grid"><div className="expert-copy"><p className="eyebrow">Team of Experts</p><h2>Experienced Clinical Leaders</h2><p>Booking appointments with our doctors is now seamless. Access virtual consultations, schedule appointments at your convenience, and receive trusted care close to home.</p><a className="btn" href="#appointment">Find a Doctor</a><div className="slider-buttons"><button onClick={()=>slide('doctor-rail',-1)} aria-label="Previous doctors"><ArrowLeft/></button><button onClick={()=>slide('doctor-rail',1)} aria-label="Next doctors"><ArrowRight/></button></div></div><div><div className="filter-row"><select><option>Select Hospital</option></select><select><option>Select Specialities</option></select></div><div className="rail doctor-rail" id="doctor-rail">{doctors.map(d=><article className="doctor-card" key={d.name}><img src={d.image} alt={d.name}/><div><h3>{d.name}</h3><p>{d.role}</p><small>{d.hospital}</small></div><a href="#appointment">Appointment</a></article>)}</div></div></div></section>
 
